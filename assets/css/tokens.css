@@ -1,0 +1,64 @@
+/* ==========================================================================
+   tokens.css — design tokens (colors, type, spacing, motion)
+   Edit here to re-theme the whole site.
+   ========================================================================== */
+:root {
+  /* Palette — inspired by Bengal: terracotta, indigo, turmeric, jute */
+  --c-ink: #2a211f;
+  --c-ink-soft: #5b4d48;
+  --c-muted: #8a7b73;
+  --c-cream: #fbf5ea;
+  --c-paper: #fffaf1;
+  --c-sand: #f1e6d3;
+  --c-line: #e6d8c1;
+  --c-terracotta: #b4432d;
+  --c-terracotta-dark: #8d3220;
+  --c-indigo: #27356b;
+  --c-turmeric: #d9a22b;
+  --c-leaf: #4e6b3a;
+  --c-wa: #1faa59;
+  --c-wa-dark: #128a45;
+  --c-white: #ffffff;
+
+  /* Typography */
+  --f-display: "Cormorant Garamond", "Tiro Bangla", Georgia, serif;
+  --f-bn-display: "Tiro Bangla", "Cormorant Garamond", serif;
+  --f-body: "Hind Siliguri", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
+  --fs-2xl: clamp(2.1rem, 1.5rem + 3vw, 3.6rem);
+  --fs-hero: clamp(2.5rem, 1.6rem + 4.6vw, 5rem);
+
+  /* Spacing scale */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 5rem;
+  --s-9: 7rem;
+
+  /* Shape & depth */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(42, 33, 31, 0.06), 0 2px 8px rgba(42, 33, 31, 0.05);
+  --shadow-md: 0 8px 28px rgba(42, 33, 31, 0.1);
+  --shadow-lg: 0 24px 60px rgba(42, 33, 31, 0.18);
+
+  /* Layout */
+  --container: 1200px;
+  --header-h: 72px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 160ms;
+  --t-med: 320ms;
+}
