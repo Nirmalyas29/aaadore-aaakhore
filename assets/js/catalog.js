@@ -5,7 +5,8 @@
   "use strict";
   var AA = (window.AA = window.AA || {});
   var i18n = AA.i18n;
-  var state = { cat: "all", q: "", sort: "featured" };
+  var state = { cat: "all", q: "", sort: "featured", price: "all", saved: false };
+  var RANGES = { u1000: [0, 999], m3000: [1000, 3000], o3000: [3001, 1e9] };
   var $ = function (id) { return document.getElementById(id); };
 
   function esc(s) {
@@ -40,6 +41,8 @@
     var q = state.q.trim().toLowerCase();
     var list = AA.products.filter(function (p) {
       if (state.cat !== "all" && p.cat !== state.cat) return false;
+      if (state.price !== "all" && (p.price < RANGES[state.price][0] || p.price > RANGES[state.price][1])) return false;
+      if (state.saved && !AA.wish.has(p.id)) return false;
       if (!q) return true;
       return (p.en + " " + p.bn + " " + p.code + " " + p.descEn).toLowerCase().indexOf(q) > -1;
     });
@@ -52,12 +55,17 @@
     return list.slice().sort(sorters[state.sort] || sorters.featured);
   }
 
+  function heart(p, name) {
+    var on = AA.wish.has(p.id);
+    return '<button type="button" class="card__heart" data-action="wish" data-id="' + p.id + '" aria-pressed="' + on + '" aria-label="' + esc(i18n.t("wish.add")) + ": " + name + '"><svg><use href="#i-heart"/></svg></button>';
+  }
+
   function card(p) {
     var name = esc(i18n.field(p, "name"));
     return '<article class="card">' +
       '<div class="card__media" data-action="view" data-id="' + p.id + '" role="button" tabindex="0" aria-label="' + esc(i18n.t("card.view")) + ": " + name + '">' +
       (p.tag ? '<span class="card__tag">' + esc(p.tag) + "</span>" : "") +
-      AA.art.html(p, "") + "</div>" +
+      AA.art.html(p, "") + "</div>" + heart(p, name) +
       '<div class="card__body"><span class="card__cat">' + esc(catName(p.cat)) + "</span>" +
       '<h3 class="card__title">' + name + "</h3>" +
       '<div class="card__price">' + AA.wa.money(p.price) + "</div></div>" +
@@ -96,11 +104,13 @@
     });
     $("searchInput").addEventListener("input", function (e) { state.q = e.target.value; renderGrid(); });
     $("sortSelect").addEventListener("change", function (e) { state.sort = e.target.value; renderGrid(); });
+    $("priceSelect").addEventListener("change", function (e) { state.price = e.target.value; renderGrid(); });
+    document.addEventListener("aa:wish", renderGrid);
     i18n.onChange(render);
   }
 
   AA.catalog = {
-    render: render, bind: bind, esc: esc, catName: catName,
+    render: render, bind: bind, setSaved: function (b) { state.saved = b; renderGrid(); }, esc: esc, catName: catName,
     find: function (id) { return AA.products.filter(function (p) { return p.id === id; })[0]; }
   };
 })();

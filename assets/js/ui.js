@@ -135,6 +135,7 @@
       if (act === "view") openProduct(id);
       if (act === "order") AA.wa.orderProduct(cat.find(id));
       if (act === "add") { AA.cart.add(id); toast(i18n.t("toast.added")); }
+      if (act === "wish") AA.wish.toggle(id);
     });
     $("productGrid").addEventListener("keydown", function (e) {
       if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-action='view']")) {

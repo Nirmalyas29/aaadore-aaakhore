@@ -52,7 +52,7 @@
       <symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol>
       <symbol id="i-insta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM17.500 6.500v.01"/></symbol>
-    <symbol id="i-img" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5v.01"/></symbol></defs>
+    <symbol id="i-img" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5v.01"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.5C19.500 15.400 12 20 12 20z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14l6-6 6 6"/></symbol></defs>
   </svg>
 
   <div class="topbar"><div class="container">
@@ -63,9 +63,10 @@
 
   <header class="site-header" id="siteHeader">
     <div class="container brandbar">
-      <label class="search hide-sm"><span class="sr-only" data-i18n="shop.search">Search products</span><svg><use href="#i-search"/></svg><input type="search" id="searchInput" placeholder="Search…" data-i18n-ph="shop.search" autocomplete="off"></label>
+      <div class="searchbox"><label class="search"><span class="sr-only" data-i18n="shop.search">Search products</span><input type="search" id="searchInput" placeholder="Search…" data-i18n-ph="shop.search" autocomplete="off" aria-controls="suggest"><button class="search__go" id="searchGo" type="button" aria-label="Search"><svg><use href="#i-search"/></svg></button></label><div class="suggest" id="suggest" role="listbox" hidden></div></div>
       <a class="brand" href="#top" aria-label="Aaadore Aaakhore — home"><strong>Aaadore Aaakhore</strong><small>আদরে আখরে</small></a>
       <div class="header-actions">
+        <button class="icon-btn" id="wishBtn" type="button" aria-pressed="false" aria-label="Saved items" data-i18n-aria="wish.title"><svg><use href="#i-heart"/></svg><span class="badge" id="wishCount">0</span></button>
         <button class="icon-btn" id="cartBtn" type="button" aria-label="Open enquiry basket" data-i18n-aria="cart.open"><svg><use href="#i-bag"/></svg><span class="badge" id="cartCount">0</span></button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
       </div>
@@ -80,15 +81,7 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top"><div class="container hero__grid">
-      <div class="banner banner--main"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Hero banner · 1600×800</span></div>
-        <div class="banner__txt"><span class="eyebrow" data-i18n="hero.eyebrow">Handmade in Bengal</span>
-          <h1><span data-i18n="hero.title1">Bengal's heritage,</span> <em data-i18n="hero.title2">crafted by hand.</em></h1>
-          <p data-i18n="hero.lead">Traditional handloom sarees, handmade stationery &amp; art, and bags &amp; accessories.</p>
-          <div class="hero__cta"><a class="btn btn--light" href="#shop" data-i18n="cta.browse">Browse the collection</a><a class="btn btn--wa" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.order">Order on WhatsApp</span></a></div></div></div>
-      <a class="banner" href="#shop"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Promo banner · 800×400</span></div><div class="banner__txt"><span class="eyebrow" data-i18n="promo.1e">New arrivals</span><h3 data-i18n="promo.1t">Fresh from the loom</h3><span class="link-arrow" data-i18n="col.explore">Explore</span></div></a>
-      <a class="banner" href="#shop"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Promo banner · 800×400</span></div><div class="banner__txt"><span class="eyebrow" data-i18n="promo.2e">Gifting</span><h3 data-i18n="promo.2t">Handmade gifts, wrapped with love</h3><span class="link-arrow" data-i18n="col.explore">Explore</span></div></a>
-    </div></section>
+    <section class="hero" id="top" aria-roledescription="carousel" aria-label="Featured collections"><div class="hero__track" id="heroTrack"><article class="slide is-active" data-theme="wine"><div class="slide__in"><div class="slide__txt"><span class="eyebrow" data-i18n="hero.eyebrow"></span><h1><span data-i18n="hero.title1"></span> <em data-i18n="hero.title2"></em></h1><p data-i18n="hero.lead"></p><div class="hero__cta"><a class="btn btn--light" href="#shop" data-i18n="cta.browse">Browse the collection</a><a class="btn btn--wa" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.order">Order on WhatsApp</span></a></div></div><div class="slide__art"><div class="arch"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Hero image · 600×800</span></div></div></div></div></article><article class="slide" data-theme="indigo"><div class="slide__in"><div class="slide__txt"><span class="eyebrow" data-i18n="hs2.e"></span><h2><span data-i18n="hs2.t1"></span> <em data-i18n="hs2.t2"></em></h2><p data-i18n="hs2.p"></p><div class="hero__cta"><a class="btn btn--light" href="#shop" data-goto="stationery" data-i18n="hs.shop">Shop now</a><a class="btn btn--ghost" href="#collections" data-i18n="nav.collections">Collections</a></div></div><div class="slide__art"><div class="arch"><div class="ph ph--indigo" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Hero image · 600×800</span></div></div></div></div></article><article class="slide" data-theme="green"><div class="slide__in"><div class="slide__txt"><span class="eyebrow" data-i18n="hs3.e"></span><h2><span data-i18n="hs3.t1"></span> <em data-i18n="hs3.t2"></em></h2><p data-i18n="hs3.p"></p><div class="hero__cta"><a class="btn btn--light" href="#shop" data-goto="bags" data-i18n="hs.shop">Shop now</a><a class="btn btn--ghost" href="#collections" data-i18n="nav.collections">Collections</a></div></div><div class="slide__art"><div class="arch"><div class="ph ph--green" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Hero image · 600×800</span></div></div></div></div></article></div><button class="hero__nav hero__prev" id="heroPrev" type="button" aria-label="Previous slide" data-i18n-aria="hero.prev"><svg><use href="#i-prev"/></svg></button><button class="hero__nav hero__next" id="heroNext" type="button" aria-label="Next slide" data-i18n-aria="hero.next"><svg><use href="#i-next"/></svg></button><div class="hero__dots" id="heroDots"></div></section>
 
     <div class="trust"><ul class="container">
       <li><svg><use href="#i-hand"/></svg><span data-i18n="trust.handmade">Handmade with care</span></li>
@@ -106,8 +99,8 @@
       <div class="section-head section-head--center reveal"><span class="eyebrow" data-i18n="shop.eyebrow">Shop</span><h2 data-i18n="shop.title">Pick your favourites</h2><p data-i18n="shop.lead">Order a piece directly on WhatsApp, or add several to your basket.</p></div>
       <div class="toolbar">
         <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-        <label class="sort"><span class="sr-only" data-i18n="shop.sort">Sort</span><select id="sortSelect">
-          <option value="featured" data-i18n="sort.featured">Featured</option><option value="low" data-i18n="sort.low">Price: low to high</option><option value="high" data-i18n="sort.high">Price: high to low</option><option value="new" data-i18n="sort.new">Newest</option></select></label>
+        <div class="tools"><label class="sort"><span class="sr-only" data-i18n="price.label">Price</span><select id="priceSelect"><option value="all" data-i18n="price.all">Any price</option><option value="u1000" data-i18n="price.1">Under ₹1,000</option><option value="m3000" data-i18n="price.2">₹1,000 – ₹3,000</option><option value="o3000" data-i18n="price.3">Above ₹3,000</option></select></label><label class="sort"><span class="sr-only" data-i18n="shop.sort">Sort</span><select id="sortSelect">
+          <option value="featured" data-i18n="sort.featured">Featured</option><option value="low" data-i18n="sort.low">Price: low to high</option><option value="high" data-i18n="sort.high">Price: high to low</option><option value="new" data-i18n="sort.new">Newest</option></select></label></div>
       </div>
       <p class="result-count" id="resultCount" aria-live="polite"></p>
       <div class="grid" id="productGrid"></div>
@@ -173,12 +166,14 @@
   </div></footer>
 
   <a class="wa-float" href="#" data-wa-general aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" data-i18n-aria="top.btn" hidden><svg><use href="#i-up"/></svg></button>
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
     <div class="drawer__head">
       <h2 id="cartTitle" data-i18n="cart.title">Your basket</h2>
       <button class="icon-btn" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
     </div>
+    <div class="ship" id="shipBar" hidden><p></p><div class="ship__track"><i></i></div></div>
     <div class="drawer__body" id="cartBody"></div>
     <div class="drawer__foot" id="cartFoot">
       <div class="field-row">
@@ -220,6 +215,7 @@
   <script src="assets/js/cart.js"></script>
   <script src="assets/js/catalog.js"></script>
   <script src="assets/js/ui.js"></script>
+  <script src="assets/js/features.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

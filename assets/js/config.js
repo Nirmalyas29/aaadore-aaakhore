@@ -14,6 +14,7 @@ AA.config = {
   email: "hello@example.com",
   instagramUrl: "https://instagram.com/",
 
+  freeShipAbove: 3000,   // basket value (₹) that unlocks the "free shipping" progress bar
   currency: "₹",
   locale: "en-IN",
   defaultLang: "en",

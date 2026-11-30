@@ -1,9 +1,12 @@
-/* tokens.css — design tokens. Edit here to re-theme the whole site. */
+/* tokens.css — design tokens. Palette: wine (sindoor), indigo, gold zari, ivory (garad). */
 :root{
-  --c-ink:#1f1a19;--c-soft:#5a504c;--c-muted:#8a807a;--c-line:#e7e2dc;--c-bg:#fff;--c-tint:#f8f5f1;--c-dark:#2b1512;
-  --c-brand:#8d2a1f;--c-brand-d:#6e1f16;--c-gold:#b8862b;--c-wa:#1faa59;--c-wa-d:#128a45;
+  --c-ink:#2a1418;--c-soft:#5e4a47;--c-muted:#8c7468;--c-line:#e3cf9f;--c-bg:#fffaf0;--c-tint:#f6ead2;--c-dark:#2a0912;
+  --c-brand:#7b1426;--c-brand-d:#5a0d1b;--c-indigo:#1c2459;--c-gold:#c19a3e;--c-gold-l:#e8cf8a;--c-wa:#1faa59;--c-wa-d:#128a45;
   --f-head:"Cormorant Garamond","Tiro Bangla",Georgia,serif;
   --f-body:"Hind Siliguri","Segoe UI",system-ui,sans-serif;
-  --container:1240px;--r:4px;--shadow:0 10px 30px rgba(31,26,25,.12);
+  --container:1240px;--r:2px;--shadow:0 12px 34px rgba(42,9,18,.22);
   --ease:cubic-bezier(.22,.61,.36,1);
+  /* woven motifs (inline SVG, no image files) */
+  --jamdani:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath d='M17 3l14 14-14 14L3 17z' fill='none' stroke='%23e8cf8a' stroke-opacity='.5'/%3E%3Cpath d='M17 11l6 6-6 6-6-6z' fill='%23e8cf8a' fill-opacity='.4'/%3E%3C/svg%3E");
+  --par:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Crect width='28' height='12' fill='%237b1426'/%3E%3Crect y='1' width='28' height='1.5' fill='%23e8cf8a'/%3E%3Crect y='9.5' width='28' height='1.5' fill='%23e8cf8a'/%3E%3Cpath d='M14 3l3 3-3 3-3-3z' fill='%23e8cf8a'/%3E%3C/svg%3E");
 }
