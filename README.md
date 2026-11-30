@@ -13,24 +13,23 @@ index.html                 Page markup (semantic sections + SVG icon sprite)
 assets/
   css/
     tokens.css             Design tokens: colours, type, spacing, motion
-    base.css               Reset, element defaults, utilities
-    components.css         Buttons, cards, drawer, modal, toast, accordion
-    layout.css             Header, hero, sections, footer, responsive rules
+    style.css              Reset, layout and components (header, hero, cards, drawer, footer)
   js/                      Classic scripts sharing one namespace (window.AA)
     config.js              Business details
     data.js                Categories + product catalogue
     i18n.js                English / বাংলা dictionary + switcher
-    art.js                 Placeholder product artwork (SVG) generator
+    art.js                 Image placeholders (shows a real photo when `image` is set)
+    copy.js                Extra EN/বাংলা strings for the new sections
     whatsapp.js            wa.me links + order message builder
     cart.js                Enquiry basket (localStorage)
     catalog.js             Filters, search, sort, product grid
     ui.js                  Header, drawer, quick-view modal, FAQ, toast
     main.js                Bootstrap
-  img/logo.jpg             Brand logo
+  img/                     Put your photos here
 ```
 
 ## 3. Adding / editing products
-Add an object to `AA.products` in `assets/js/data.js`. Use a real photo with `image: "assets/img/my-saree.jpg"`; without it, an illustrative SVG is generated. Prices (₹) and all product copy are placeholders — replace with your own.
+Add an object to `AA.products` in `assets/js/data.js`. Add `image: "assets/img/my-saree.jpg"` to show a real photo; without it a grey placeholder is shown. Hero/promo/story banners are placeholder blocks in `index.html` (`.ph`) — swap each for an `<img>`. Prices (₹) and all product copy are placeholders — replace with your own.
 
 ## 4. Editing text
 All visible text lives in `assets/js/i18n.js` (English + Bengali). The sample testimonials are labelled “Sample customer” — swap in real ones or delete that section.

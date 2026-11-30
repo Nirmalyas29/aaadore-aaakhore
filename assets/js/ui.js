@@ -61,7 +61,7 @@
     }
     $("cartBody").innerHTML = items.map(function (it) {
       var p = it.product, name = esc(i18n.field(p, "name"));
-      return '<div class="line-item"><img src="' + AA.art.src(p) + '" alt="" width="68" height="84">' +
+      return '<div class="line-item">' + AA.art.html(p, "") +
         '<div><div class="line-item__name">' + name + '</div><div class="line-item__price">' + AA.wa.money(p.price) + "</div>" +
         '<div class="qty"><button type="button" data-qty="-1" data-id="' + p.id + '" aria-label="−">−</button><span>' + it.qty +
         '</span><button type="button" data-qty="1" data-id="' + p.id + '" aria-label="+">+</button></div></div>' +
@@ -105,8 +105,7 @@
     if (!p) return;
     currentProduct = p;
     var name = i18n.field(p, "name");
-    $("pmImg").src = AA.art.src(p);
-    $("pmImg").alt = name;
+    $("pmMedia").innerHTML = AA.art.html(p, name);
     $("pmCat").textContent = cat.catName(p.cat) + " · " + p.code;
     $("pmTitle").textContent = name;
     $("pmPrice").textContent = AA.wa.money(p.price);
@@ -253,8 +252,8 @@
       $("contactEmail").textContent = AA.config.email;
       $("igLink").href = AA.config.instagramUrl;
 
-      renderFaq(); renderMarquee(); renderFooterCats();
-      i18n.onChange(function () { renderMarquee(); renderFooterCats(); });
+      renderFaq(); renderFooterCats();
+      i18n.onChange(renderFooterCats);
 
       bindGlobal(); bindHeader(); bindCart(); bindModal(); bindProductActions();
       bindGeneralLinks(); bindFaq(); bindFooterCats();

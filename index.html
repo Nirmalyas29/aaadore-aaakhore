@@ -11,8 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Aaadore Aaakhore (আদরে আখরে)">
   <meta property="og:description" content="Handloom sarees, handmade stationery &amp; art, bags &amp; accessories from Bengal. Order on WhatsApp.">
-  <meta property="og:image" content="assets/img/logo.jpg">
-
+  
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4432d'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fbf5ea' font-family='serif'%3Eআ%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,10 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-
+  <link rel="stylesheet" href="assets/css/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +34,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-
   <!-- ===== SVG sprite ===== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -57,241 +52,128 @@
       <symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol>
       <symbol id="i-insta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM17.500 6.500v.01"/></symbol>
-    </defs>
+    <symbol id="i-img" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5v.01"/></symbol></defs>
   </svg>
 
-  <div class="announce"><span data-i18n="announce">✦ Every order is handled personally on WhatsApp — message us anytime ✦</span></div>
+  <div class="topbar"><div class="container">
+    <ul class="hide-sm"><li><a href="#how" data-i18n="nav.how">How to order</a></li><li><a href="#contact" data-i18n="foot.faq">FAQ</a></li><li><a href="#" data-wa-general data-i18n="foot.custom">Custom orders</a></li></ul>
+    <span data-i18n="top.msg">Free personal styling help on WhatsApp · Shipping across India</span>
+    <div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="bn" aria-pressed="false">বাং</button></div>
+  </div></div>
 
-  <!-- ===== Header ===== -->
   <header class="site-header" id="siteHeader">
-    <div class="container">
-      <a class="brand" href="#top" aria-label="Aaadore Aaakhore — home">
-        <img src="assets/img/logo.jpg" alt="Aaadore Aaakhore — আদরে আখরে" width="200" height="190">
-      </a>
-
-      <nav class="nav" id="nav" aria-label="Primary">
-        <ul>
-          <li><a href="#collections" data-i18n="nav.collections">Collections</a></li>
-          <li><a href="#shop" data-i18n="nav.shop">Shop</a></li>
-          <li><a href="#how" data-i18n="nav.how">How to order</a></li>
-          <li><a href="#about" data-i18n="nav.about">Our story</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-      </nav>
-
+    <div class="container brandbar">
+      <label class="search hide-sm"><span class="sr-only" data-i18n="shop.search">Search products</span><svg><use href="#i-search"/></svg><input type="search" id="searchInput" placeholder="Search…" data-i18n-ph="shop.search" autocomplete="off"></label>
+      <a class="brand" href="#top" aria-label="Aaadore Aaakhore — home"><strong>Aaadore Aaakhore</strong><small>আদরে আখরে</small></a>
       <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="bn" aria-pressed="false">বাং</button>
-        </div>
-        <button class="icon-btn" id="cartBtn" type="button" aria-label="Open enquiry basket" data-i18n-aria="cart.open">
-          <svg><use href="#i-bag"/></svg>
-          <span class="badge" id="cartCount">0</span>
-        </button>
-        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-          <svg><use href="#i-menu"/></svg>
-        </button>
+        <button class="icon-btn" id="cartBtn" type="button" aria-label="Open enquiry basket" data-i18n-aria="cart.open"><svg><use href="#i-bag"/></svg><span class="badge" id="cartCount">0</span></button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
       </div>
     </div>
+    <nav class="nav" id="nav" aria-label="Primary"><div class="container"><ul>
+      <li><a href="#collections" data-i18n="nav.collections">Collections</a></li>
+      <li><a href="#shop" data-i18n="nav.shop">Shop</a></li>
+      <li><a href="#how" data-i18n="nav.how">How to order</a></li>
+      <li><a href="#about" data-i18n="nav.about">Our story</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul></div></nav>
   </header>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="top">
-      <div class="container hero__grid">
-        <div class="reveal">
-          <span class="eyebrow" data-i18n="hero.eyebrow">Handmade in Bengal</span>
+    <section class="hero" id="top"><div class="container hero__grid">
+      <div class="banner banner--main"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Hero banner · 1600×800</span></div>
+        <div class="banner__txt"><span class="eyebrow" data-i18n="hero.eyebrow">Handmade in Bengal</span>
           <h1><span data-i18n="hero.title1">Bengal's heritage,</span> <em data-i18n="hero.title2">crafted by hand.</em></h1>
-          <p class="hero__lead" data-i18n="hero.lead">Traditional handloom sarees, handmade stationery &amp; art, and bags &amp; accessories — chosen with love and delivered to your door. Browse here, order on WhatsApp.</p>
-          <div class="hero__cta">
-            <a class="btn btn--wa" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.order">Order on WhatsApp</span></a>
-            <a class="btn btn--ghost" href="#shop" data-i18n="cta.browse">Browse the collection</a>
-          </div>
-          <ul class="hero__meta">
-            <li><svg><use href="#i-hand"/></svg><span data-i18n="trust.handmade">Handmade with care</span></li>
-            <li><svg><use href="#i-truck"/></svg><span data-i18n="trust.ship">Shipping across India</span></li>
-            <li><svg><use href="#i-chat"/></svg><span data-i18n="trust.support">Personal WhatsApp support</span></li>
-          </ul>
-        </div>
+          <p data-i18n="hero.lead">Traditional handloom sarees, handmade stationery &amp; art, and bags &amp; accessories.</p>
+          <div class="hero__cta"><a class="btn btn--light" href="#shop" data-i18n="cta.browse">Browse the collection</a><a class="btn btn--wa" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.order">Order on WhatsApp</span></a></div></div></div>
+      <a class="banner" href="#shop"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Promo banner · 800×400</span></div><div class="banner__txt"><span class="eyebrow" data-i18n="promo.1e">New arrivals</span><h3 data-i18n="promo.1t">Fresh from the loom</h3><span class="link-arrow" data-i18n="col.explore">Explore</span></div></a>
+      <a class="banner" href="#shop"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Promo banner · 800×400</span></div><div class="banner__txt"><span class="eyebrow" data-i18n="promo.2e">Gifting</span><h3 data-i18n="promo.2t">Handmade gifts, wrapped with love</h3><span class="link-arrow" data-i18n="col.explore">Explore</span></div></a>
+    </div></section>
 
-        <div class="hero__visual reveal" aria-hidden="true">
-          <div class="tile tile--a"><img data-art="saree-jamdani" alt=""></div>
-          <div class="tile tile--b"><img data-art="saree-tant-red" alt=""></div>
-          <div class="tile tile--c"><img data-art="stat-journal" alt=""></div>
-          <div class="hero__stamp" data-i18n="hero.stamp">Authentic<br>Bengali<br>craft</div>
-        </div>
+    <div class="trust"><ul class="container">
+      <li><svg><use href="#i-hand"/></svg><span data-i18n="trust.handmade">Handmade with care</span></li>
+      <li><svg><use href="#i-truck"/></svg><span data-i18n="trust.ship">Shipping across India</span></li>
+      <li><svg><use href="#i-chat"/></svg><span data-i18n="trust.support">Personal WhatsApp support</span></li>
+      <li><svg><use href="#i-check"/></svg><span data-i18n="trust.pay">Pay only after confirmation</span></li>
+    </ul></div>
+
+    <section class="section" id="collections"><div class="container">
+      <div class="section-head section-head--center reveal"><span class="eyebrow" data-i18n="col.eyebrow">Collections</span><h2 data-i18n="col.title">Three ways to bring Bengal home</h2><p data-i18n="col.lead">From the loom to the desk to your shoulder.</p></div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div></section>
+
+    <section class="section section--tint" id="shop"><div class="container">
+      <div class="section-head section-head--center reveal"><span class="eyebrow" data-i18n="shop.eyebrow">Shop</span><h2 data-i18n="shop.title">Pick your favourites</h2><p data-i18n="shop.lead">Order a piece directly on WhatsApp, or add several to your basket.</p></div>
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+        <label class="sort"><span class="sr-only" data-i18n="shop.sort">Sort</span><select id="sortSelect">
+          <option value="featured" data-i18n="sort.featured">Featured</option><option value="low" data-i18n="sort.low">Price: low to high</option><option value="high" data-i18n="sort.high">Price: high to low</option><option value="new" data-i18n="sort.new">Newest</option></select></label>
       </div>
-    </section>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="productGrid"></div>
+    </div></section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track" id="marquee"></div>
-    </div>
+    <section class="section"><div class="container promos">
+      <a class="banner" href="#shop"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Banner · 600×400</span></div><div class="banner__txt"><h3 data-i18n="promo.3t">Jamdani &amp; Tant</h3><span class="link-arrow" data-i18n="col.explore">Explore</span></div></a>
+      <a class="banner" href="#shop"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Banner · 600×400</span></div><div class="banner__txt"><h3 data-i18n="promo.4t">Stationery &amp; Art</h3><span class="link-arrow" data-i18n="col.explore">Explore</span></div></a>
+      <a class="banner" href="#shop"><div class="ph ph--dark" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Banner · 600×400</span></div><div class="banner__txt"><h3 data-i18n="promo.5t">Bags &amp; Accessories</h3><span class="link-arrow" data-i18n="col.explore">Explore</span></div></a>
+    </div></section>
 
-    <!-- ===== Collections ===== -->
-    <section class="section" id="collections">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow" data-i18n="col.eyebrow">Collections</span>
-          <h2 data-i18n="col.title">Three ways to bring Bengal home</h2>
-          <p data-i18n="col.lead">From the loom to the desk to your shoulder — everything is made by artisans and curated by us.</p>
-        </div>
-        <div class="cat-grid" id="catGrid"></div>
+    <section class="section section--tint" id="how"><div class="container">
+      <div class="section-head section-head--center reveal"><span class="eyebrow" data-i18n="how.eyebrow">How it works</span><h2 data-i18n="how.title">Ordering is as easy as a chat</h2><p data-i18n="how.lead">No checkout forms. No accounts.</p></div>
+      <ol class="steps">
+        <li class="step reveal"><h3 data-i18n="how.s1t">Choose</h3><p data-i18n="how.s1p">Browse and tap “Order on WhatsApp”.</p></li>
+        <li class="step reveal"><h3 data-i18n="how.s2t">Send</h3><p data-i18n="how.s2p">WhatsApp opens with your order written.</p></li>
+        <li class="step reveal"><h3 data-i18n="how.s3t">Confirm</h3><p data-i18n="how.s3p">We confirm availability and share payment details.</p></li>
+        <li class="step reveal"><h3 data-i18n="how.s4t">Receive</h3><p data-i18n="how.s4p">Packed with care and shipped with tracking.</p></li>
+      </ol>
+      <div class="steps-cta"><a class="btn btn--wa" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.chat">Start a chat</span></a></div>
+    </div></section>
+
+    <section class="section" id="about"><div class="container story">
+      <div class="story__art reveal"><div class="ph" role="img" aria-label="Image placeholder"><span><svg><use href="#i-img"/></svg>Story image · 800×1000</span></div></div>
+      <div class="reveal"><span class="eyebrow" data-i18n="about.eyebrow">Our story</span><h2 data-i18n="about.title">Made with adore, written in letters of love</h2>
+        <p data-i18n="about.p1">“Aaadore Aaakhore” means with affection, in letters.</p><p data-i18n="about.p2">We work with weavers and craftspeople across Bengal.</p>
+        <div class="values">
+          <div class="value"><svg><use href="#i-hand"/></svg><div><strong data-i18n="val.1t">Handmade</strong><span data-i18n="val.1p">Each piece is shaped by human hands.</span></div></div>
+          <div class="value"><svg><use href="#i-leaf"/></svg><div><strong data-i18n="val.2t">Natural &amp; mindful</strong><span data-i18n="val.2p">Cotton, jute, paper and clay.</span></div></div>
+          <div class="value"><svg><use href="#i-check"/></svg><div><strong data-i18n="val.3t">Honest details</strong><span data-i18n="val.3p">Real photos on request.</span></div></div>
+          <div class="value"><svg><use href="#i-chat"/></svg><div><strong data-i18n="val.4t">Human service</strong><span data-i18n="val.4p">You talk to a person, not a bot.</span></div></div>
+        </div></div>
+    </div></section>
+
+    <section class="section section--tint" id="reviews"><div class="container">
+      <div class="section-head section-head--center reveal"><span class="eyebrow" data-i18n="rev.eyebrow">Kind words</span><h2 data-i18n="rev.title">Loved by our customers</h2></div>
+      <div class="quotes">
+        <figure class="quote reveal"><div class="quote__stars" aria-label="5 stars">★★★★★</div><p data-i18n="rev.1">“Soft, light and so beautifully woven.”</p><cite data-i18n="rev.1c">— Sample customer, Kolkata</cite></figure>
+        <figure class="quote reveal"><div class="quote__stars" aria-label="5 stars">★★★★★</div><p data-i18n="rev.2">“Ordering on WhatsApp was effortless.”</p><cite data-i18n="rev.2c">— Sample customer, Bengaluru</cite></figure>
+        <figure class="quote reveal"><div class="quote__stars" aria-label="5 stars">★★★★★</div><p data-i18n="rev.3">“Gorgeous paper and packaging.”</p><cite data-i18n="rev.3c">— Sample customer, Delhi</cite></figure>
       </div>
-    </section>
+    </div></section>
 
-    <!-- ===== Shop ===== -->
-    <section class="section section--paper" id="shop">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="shop.eyebrow">Shop</span>
-          <h2 data-i18n="shop.title">Pick your favourites</h2>
-          <p data-i18n="shop.lead">Order a piece directly on WhatsApp, or add several to your basket and send them all in one message.</p>
-        </div>
+    <section class="section" id="contact"><div class="container split">
+      <div class="reveal"><span class="eyebrow" data-i18n="faq.eyebrow">Good to know</span><h2 style="font-size:clamp(1.9rem,1.4rem + 2vw,2.8rem);margin-block:.5rem 1.25rem" data-i18n="faq.title">Frequently asked questions</h2><div id="faq"></div></div>
+      <aside class="contact-card reveal"><h2 data-i18n="contact.title">Let’s talk</h2><p data-i18n="contact.lead">Questions about a saree, a custom order or a gift? Message us.</p>
+        <a class="btn btn--wa btn--block" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.order">Order on WhatsApp</span></a>
+        <ul class="contact-list"><li><svg><use href="#i-wa"/></svg><span id="contactPhone"></span></li><li><svg><use href="#i-clock"/></svg><span data-i18n="contact.hours">Daily, 10 AM – 8 PM IST</span></li><li><svg><use href="#i-pin"/></svg><span data-i18n="contact.loc">Kolkata, West Bengal</span></li><li><svg><use href="#i-mail"/></svg><span id="contactEmail"></span></li></ul></aside>
+    </div></section>
 
-        <div class="toolbar">
-          <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-          <div class="tools">
-            <label class="search">
-              <span class="sr-only" data-i18n="shop.search">Search products</span>
-              <svg><use href="#i-search"/></svg>
-              <input type="search" id="searchInput" placeholder="Search…" data-i18n-ph="shop.search" autocomplete="off">
-            </label>
-            <label class="sort">
-              <span class="sr-only" data-i18n="shop.sort">Sort</span>
-              <select id="sortSelect">
-                <option value="featured" data-i18n="sort.featured">Featured</option>
-                <option value="low" data-i18n="sort.low">Price: low to high</option>
-                <option value="high" data-i18n="sort.high">Price: high to low</option>
-                <option value="new" data-i18n="sort.new">Newest</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <p class="result-count" id="resultCount" aria-live="polite"></p>
-        <div class="grid" id="productGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===== How to order ===== -->
-    <section class="section" id="how">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
-          <h2 data-i18n="how.title">Ordering is as easy as a chat</h2>
-          <p data-i18n="how.lead">No checkout forms. No accounts. Just a friendly conversation.</p>
-        </div>
-        <ol class="steps">
-          <li class="step reveal"><h3 data-i18n="how.s1t">Choose</h3><p data-i18n="how.s1p">Browse the collection and tap “Order on WhatsApp” — or add pieces to your basket.</p></li>
-          <li class="step reveal"><h3 data-i18n="how.s2t">Send</h3><p data-i18n="how.s2p">WhatsApp opens with your order already written. Just press send.</p></li>
-          <li class="step reveal"><h3 data-i18n="how.s3t">Confirm</h3><p data-i18n="how.s3p">We confirm availability, colours and delivery, and share payment details.</p></li>
-          <li class="step reveal"><h3 data-i18n="how.s4t">Receive</h3><p data-i18n="how.s4p">Your order is packed with care and shipped, with tracking shared on WhatsApp.</p></li>
-        </ol>
-        <div class="steps-cta">
-          <a class="btn btn--wa" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.chat">Start a chat</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Story ===== -->
-    <section class="section section--sand" id="about">
-      <div class="container story">
-        <div class="story__art reveal"><img data-art="bag-kantha-tote" alt="Handmade Kantha tote"></div>
-        <div class="reveal">
-          <span class="eyebrow" data-i18n="about.eyebrow">Our story</span>
-          <h2 data-i18n="about.title">Made with adore, written in letters of love</h2>
-          <p data-i18n="about.p1">“Aaadore Aaakhore” — আদরে আখরে — means with affection, in letters. It is how we think about every piece: a weaver’s patience, an artist’s hand, a story you can wear, write in or carry.</p>
-          <p data-i18n="about.p2">We work with weavers and craftspeople across Bengal, and bring their work to you through the simplest channel there is — a conversation.</p>
-          <div class="values">
-            <div class="value"><svg><use href="#i-hand"/></svg><div><strong data-i18n="val.1t">Handmade</strong><span data-i18n="val.1p">Each piece is shaped by human hands.</span></div></div>
-            <div class="value"><svg><use href="#i-leaf"/></svg><div><strong data-i18n="val.2t">Natural &amp; mindful</strong><span data-i18n="val.2p">Cotton, jute, paper and clay, wherever possible.</span></div></div>
-            <div class="value"><svg><use href="#i-check"/></svg><div><strong data-i18n="val.3t">Honest details</strong><span data-i18n="val.3p">Real photos and clear descriptions on request.</span></div></div>
-            <div class="value"><svg><use href="#i-chat"/></svg><div><strong data-i18n="val.4t">Human service</strong><span data-i18n="val.4p">You talk to a person, not a bot.</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Testimonials ===== -->
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow" data-i18n="rev.eyebrow">Kind words</span>
-          <h2 data-i18n="rev.title">Loved by our customers</h2>
-        </div>
-        <div class="quotes">
-          <figure class="quote reveal"><div class="quote__stars" aria-label="5 stars">★★★★★</div><p data-i18n="rev.1">“The tant saree felt exactly like my grandmother’s — soft, light and so beautifully woven.”</p><cite data-i18n="rev.1c">— Sample customer, Kolkata</cite></figure>
-          <figure class="quote reveal"><div class="quote__stars" aria-label="5 stars">★★★★★</div><p data-i18n="rev.2">“Ordering on WhatsApp was effortless. They even helped me match a blouse colour.”</p><cite data-i18n="rev.2c">— Sample customer, Bengaluru</cite></figure>
-          <figure class="quote reveal"><div class="quote__stars" aria-label="5 stars">★★★★★</div><p data-i18n="rev.3">“The handmade journal is a gift I now give to everyone. Gorgeous paper and packaging.”</p><cite data-i18n="rev.3c">— Sample customer, Delhi</cite></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FAQ + Contact ===== -->
-    <section class="section section--paper" id="contact">
-      <div class="container split">
-        <div class="reveal">
-          <span class="eyebrow" data-i18n="faq.eyebrow">Good to know</span>
-          <h2 style="font-size:var(--fs-2xl);margin-block:var(--s-3) var(--s-5)" data-i18n="faq.title">Frequently asked questions</h2>
-          <div id="faq"></div>
-        </div>
-
-        <aside class="contact-card reveal">
-          <h2 data-i18n="contact.title">Let’s talk</h2>
-          <p data-i18n="contact.lead">Questions about a saree, a custom order or a gift? Message us — we usually reply within a few hours.</p>
-          <a class="btn btn--wa btn--block" href="#" data-wa-general><svg><use href="#i-wa"/></svg><span data-i18n="cta.order">Order on WhatsApp</span></a>
-          <ul class="contact-list">
-            <li><svg><use href="#i-wa"/></svg><span id="contactPhone">+91 00000 00000</span></li>
-            <li><svg><use href="#i-clock"/></svg><span data-i18n="contact.hours">Daily, 10 AM – 8 PM IST</span></li>
-            <li><svg><use href="#i-pin"/></svg><span data-i18n="contact.loc">Kolkata, West Bengal</span></li>
-            <li><svg><use href="#i-mail"/></svg><span id="contactEmail">hello@example.com</span></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+    <section class="band"><div class="container"><div><h2 data-i18n="band.t">Be first to see new arrivals</h2><p data-i18n="band.p">Join our WhatsApp updates for new collections and festive offers.</p></div><a class="btn btn--light" href="#" data-wa-general data-i18n="band.cta">Join on WhatsApp</a></div></section>
   </main>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <img src="assets/img/logo.jpg" alt="Aaadore Aaakhore" width="200" height="190" loading="lazy">
-          <p data-i18n="foot.about">Handloom sarees, handmade stationery &amp; art, bags and accessories — from Bengal, with love.</p>
-        </div>
-        <div>
-          <h4 data-i18n="foot.shop">Shop</h4>
-          <ul id="footCats"></ul>
-        </div>
-        <div>
-          <h4 data-i18n="foot.help">Help</h4>
-          <ul>
-            <li><a href="#how" data-i18n="nav.how">How to order</a></li>
-            <li><a href="#contact" data-i18n="foot.faq">FAQ</a></li>
-            <li><a href="#" data-wa-general data-i18n="foot.custom">Custom orders</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 data-i18n="foot.follow">Follow</h4>
-          <ul>
-            <li><a href="#" data-wa-general>WhatsApp</a></li>
-            <li><a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <span>© <span id="year"></span> Aaadore Aaakhore (আদরে আখরে). <span data-i18n="foot.rights">All rights reserved.</span></span>
-        <span data-i18n="foot.note">Product images shown are illustrative.</span>
-      </div>
+  <footer class="site-footer"><div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand"><strong>Aaadore Aaakhore</strong><p data-i18n="foot.about">Handloom sarees, handmade stationery &amp; art, bags and accessories — from Bengal, with love.</p></div>
+      <div><h4 data-i18n="foot.shop">Shop</h4><ul id="footCats"></ul></div>
+      <div><h4 data-i18n="foot.help">Help</h4><ul><li><a href="#how" data-i18n="nav.how">How to order</a></li><li><a href="#contact" data-i18n="foot.faq">FAQ</a></li><li><a href="#" data-wa-general data-i18n="foot.custom">Custom orders</a></li></ul></div>
+      <div><h4 data-i18n="foot.follow">Follow</h4><ul><li><a href="#" data-wa-general>WhatsApp</a></li><li><a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h4 data-i18n="nav.contact">Contact</h4><ul><li data-i18n="contact.hours">Daily, 10 AM – 8 PM IST</li><li data-i18n="contact.loc">Kolkata, West Bengal</li></ul></div>
     </div>
-  </footer>
+    <div class="footer__bottom"><span>© <span id="year"></span> Aaadore Aaakhore (আদরে আখরে). <span data-i18n="foot.rights">All rights reserved.</span></span><span data-i18n="foot.note">Product images shown are illustrative.</span></div>
+  </div></footer>
 
-  <!-- ===== Floating WhatsApp ===== -->
   <a class="wa-float" href="#" data-wa-general aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
-
-  <!-- ===== Overlay, drawer, modal, toast ===== -->
   <div class="overlay" id="overlay"></div>
-
   <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
     <div class="drawer__head">
       <h2 id="cartTitle" data-i18n="cart.title">Your basket</h2>
@@ -313,9 +195,8 @@
   <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
     <div class="modal__panel">
       <button class="icon-btn modal__close" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
-      <div class="modal__media"><img id="pmImg" alt=""></div>
-      <div class="modal__info">
-        <span class="card__cat" id="pmCat"></span>
+      <div class="modal__media" id="pmMedia"></div>
+      <div class="modal__info"><span class="card__cat" id="pmCat"></span>
         <h3 id="pmTitle"></h3>
         <div class="modal__price" id="pmPrice"></div>
         <p class="modal__desc" id="pmDesc"></p>
@@ -330,10 +211,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts: classic scripts sharing the window.AA namespace (works from file:// too) -->
   <script src="assets/js/config.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/copy.js"></script>
   <script src="assets/js/art.js"></script>
   <script src="assets/js/whatsapp.js"></script>
   <script src="assets/js/cart.js"></script>

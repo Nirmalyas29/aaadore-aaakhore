@@ -20,9 +20,9 @@
   /* ---------- Collections section ---------- */
   function renderCategories() {
     $("catGrid").innerHTML = AA.categories.map(function (c) {
-      var p = AA.products.filter(function (x) { return x.id === c.art; })[0];
+      var p = null;
       return '<a class="cat-card reveal is-in" href="#shop" data-filter="' + c.id + '">' +
-        '<img src="' + AA.art.src(p) + '" alt="" loading="lazy">' +
+        AA.art.html(p, "") +
         '<div class="cat-card__body"><h3>' + esc(i18n.field(c, "name")) + "</h3><p>" + esc(i18n.field(c, "desc")) +
         '</p><span class="more">' + esc(i18n.t("col.explore")) + "</span></div></a>";
     }).join("");
@@ -57,7 +57,7 @@
     return '<article class="card">' +
       '<div class="card__media" data-action="view" data-id="' + p.id + '" role="button" tabindex="0" aria-label="' + esc(i18n.t("card.view")) + ": " + name + '">' +
       (p.tag ? '<span class="card__tag">' + esc(p.tag) + "</span>" : "") +
-      '<img src="' + AA.art.src(p) + '" alt="' + name + '" loading="lazy" width="400" height="500"></div>' +
+      AA.art.html(p, "") + "</div>" +
       '<div class="card__body"><span class="card__cat">' + esc(catName(p.cat)) + "</span>" +
       '<h3 class="card__title">' + name + "</h3>" +
       '<div class="card__price">' + AA.wa.money(p.price) + "</div></div>" +

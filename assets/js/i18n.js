@@ -169,7 +169,7 @@
   }
 
   AA.i18n = {
-    t: t, apply: apply, init: init, setLang: setLang, field: field,
+    t: t, extend: function (l, o) { dict[l] = Object.assign(dict[l] || {}, o); }, apply: apply, init: init, setLang: setLang, field: field,
     get lang() { return lang; },
     onChange: function (fn) { listeners.push(fn); }
   };
